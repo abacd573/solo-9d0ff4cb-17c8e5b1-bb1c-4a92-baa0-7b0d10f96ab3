@@ -7,6 +7,9 @@ services:
       # 节点 CPU 总额(毫核), 首次建库时写入; 之后可用 PUT /node 调整
       NODE_TOTAL_MILLICORES: "4000"
       DB_PATH: /data/admission.db
+      # 在线校准时每扫描一个 Pod 的停顿(毫秒), 便于在 /docs 观察"待核/扫描中";
+      # 设为 0 可最快扫完(也可在 POST /node/calibrate 时用 scan_delay_ms 覆盖)
+      CALIBRATION_SCAN_DELAY_MS: "50"
     volumes:
       - admission-data:/data
     healthcheck:
